@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prasadarao Gajula | Full-Stack Portfolio</title>
+  <meta name="description" content="Portfolio of Prasadarao Gajula — Full-Stack Developer (Angular, Spring Boot, WebRTC, Go)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'ui-sans-serif', 'system-ui'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui']
+          },
+          colors: {
+            ink: '#0b1020',
+            slate: '#64748b',
+            mist: '#f5f7fb',
+            sky: '#38bdf8',
+            iris: '#6366f1',
+            lime: '#34d399',
+            coral: '#f97316'
+          },
+          boxShadow: {
+            glow: '0 30px 80px rgba(99, 102, 241, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui; }
+    .bg-mesh {
+      background: radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.25), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.2), transparent 45%),
+                  radial-gradient(circle at 10% 90%, rgba(52, 211, 153, 0.2), transparent 50%);
+    }
+    .grain {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+    }
+    .glass {
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+    .ringed {
+      position: relative;
+    }
+    .ringed::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(120deg, rgba(56, 189, 248, 0.8), rgba(99, 102, 241, 0.6), rgba(52, 211, 153, 0.7));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .lift { transition: transform .3s ease, box-shadow .3s ease; }
+    .lift:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(15, 23, 42, 0.18); }
+    .marquee {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .lift, .marquee { transition: none; animation: none; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-mist text-ink">
+  <div class="relative overflow-hidden bg-mesh">
+    <div class="absolute inset-0 grain opacity-40"></div>
+
+    <header class="relative">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-ink text-white grid place-items-center font-semibold">PG</div>
+          <div>
+            <p class="font-display text-lg font-semibold">Prasadarao Gajula</p>
+            <p class="text-xs text-slate">Full‑Stack Developer</p>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#profile" class="hover:text-iris">Profile</a>
+          <a href="#projects" class="hover:text-iris">Projects</a>
+          <a href="#experience" class="hover:text-iris">Experience</a>
+          <a href="#skills" class="hover:text-iris">Skills</a>
+          <a href="#education" class="hover:text-iris">Education</a>
+          <a href="#contact" class="px-5 py-2 rounded-full bg-ink text-white">Contact</a>
+        </div>
+      </nav>
+
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+        <div class="reveal">
+          <p class="uppercase tracking-[0.35em] text-xs text-slate font-semibold">Portfolio</p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold mt-4">
+            Real‑time systems, secure APIs, and premium UI.
+          </h1>
+          <p class="text-slate text-lg mt-5">
+            Full‑stack developer with 3+ years building scalable web apps using Angular, Spring Boot, Node.js, and Go. Specialized in
+            WebSocket/WebRTC real‑time platforms and JWT‑secured REST APIs.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" class="px-6 py-3 rounded-full bg-iris text-white shadow-glow">See Projects</a>
+            <a href="#contact" class="px-6 py-3 rounded-full border border-slate-200">Let’s Talk</a>
+          </div>
+          <div class="mt-10 grid grid-cols-3 gap-4 text-sm">
+            <div class="glass rounded-2xl p-4 ringed">
+              <p class="text-2xl font-semibold">3+ yrs</p>
+              <p class="text-slate">Experience</p>
+            </div>
+            <div class="glass rounded-2xl p-4 ringed">
+              <p class="text-2xl font-semibold">1000+</p>
+              <p class="text-slate">Concurrent users</p>
+            </div>
+            <div class="glass rounded-2xl p-4 ringed">
+              <p class="text-2xl font-semibold">10+</p>
+              <p class="text-slate">Projects shipped</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-4 ringed lift">
+              <p class="text-xs text-slate">Now</p>
+              <p class="font-semibold mt-2">MRRIDSYS Technologies</p>
+              <p class="text-sm text-slate mt-2">Application Developer</p>
+            </div>
+            <div class="glass rounded-2xl p-4 ringed lift">
+              <p class="text-xs text-slate">Location</p>
+              <p class="font-semibold mt-2">Pondicherry, India</p>
+              <p class="text-sm text-slate mt-2">Open to remote</p>
+            </div>
+            <div class="glass rounded-2xl p-4 ringed lift col-span-2">
+              <p class="text-xs text-slate">Featured</p>
+              <p class="font-semibold mt-2">IQWORLD Digital Signage</p>
+              <p class="text-sm text-slate mt-2">Split‑screen layouts, remote scheduling, and live updates.</p>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                <span class="px-3 py-1 rounded-full bg-white">Angular</span>
+                <span class="px-3 py-1 rounded-full bg-white">Spring Boot</span>
+                <span class="px-3 py-1 rounded-full bg-white">WebSocket</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+  </div>
+
+  <section id="profile" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="reveal">
+      <p class="uppercase tracking-[0.3em] text-xs text-slate font-semibold">Profile</p>
+      <h2 class="font-display text-3xl font-semibold mt-3">Full‑Stack Developer with 3+ years of experience</h2>
+      <p class="text-slate mt-4 text-lg">
+        Skilled in Angular, React.js, Spring Boot, Node.js, and Go (Golang). Experienced in building secure REST APIs with JWT,
+        integrating MySQL/MongoDB, and delivering real‑time platforms with WebSocket/WebRTC.
+      </p>
+    </div>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+        <p class="text-xs text-slate">Performance</p>
+        <p class="font-semibold mt-2">25% faster delivery</p>
+        <p class="text-slate mt-2 text-sm">Lazy loading + code splitting improved performance and dev efficiency.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-1">
+        <p class="text-xs text-slate">Scale</p>
+        <p class="font-semibold mt-2">1000+ concurrent users</p>
+        <p class="text-slate mt-2 text-sm">Real‑time systems built with WebSocket/WebRTC.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-2">
+        <p class="text-xs text-slate">Deployment</p>
+        <p class="font-semibold mt-2">High availability</p>
+        <p class="text-slate mt-2 text-sm">MERN/MEAN stacks on Nginx, Apache, and Tomcat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="reveal">
+      <p class="uppercase tracking-[0.3em] text-xs text-slate font-semibold">Projects</p>
+      <h2 class="font-display text-3xl font-semibold mt-3">Signature Work</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+        <h3 class="text-xl font-semibold">IP CAM Streaming</h3>
+        <p class="text-slate mt-3">Low‑latency monitoring with WebRTC/WebSocket.</p>
+        <p class="text-xs text-slate mt-4">Angular • Spring Boot • WebRTC • Go</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-1">
+        <h3 class="text-xl font-semibold">IQWORLD Signage</h3>
+        <p class="text-slate mt-3">Dynamic scheduling and remote distribution.</p>
+        <p class="text-xs text-slate mt-4">Angular • Spring Boot • MariaDB • WebSocket</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-2">
+        <h3 class="text-xl font-semibold">EventHive (MERN)</h3>
+        <p class="text-slate mt-3">Event booking platform with JWT authentication.</p>
+        <p class="text-xs text-slate mt-4">MongoDB • Express • React • Node</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+        <h3 class="text-xl font-semibold">R‑Space DSR</h3>
+        <p class="text-slate mt-3">DSR reporting portal for activity tracking and summaries.</p>
+        <p class="text-xs text-slate mt-4">Tailwind CSS • Angular • Spring Boot</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+        <h3 class="text-xl font-semibold">AAR Financial</h3>
+        <p class="text-slate mt-3">Loan portal with Angular + Spring Boot.</p>
+        <p class="text-xs text-slate mt-4">Angular • Spring Boot • MySQL</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-1">
+        <h3 class="text-xl font-semibold">Tizen OS Player</h3>
+        <p class="text-slate mt-3">Native Tizen web app for signage playback.</p>
+        <p class="text-xs text-slate mt-4">Tizen OS • Angular • WebSocket</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-2">
+        <h3 class="text-xl font-semibold">SyncBoard (MEAN)</h3>
+        <p class="text-slate mt-3">Real‑time project management with live updates.</p>
+        <p class="text-xs text-slate mt-4">MongoDB • Express • Angular • Node</p>
+      </article>
+      <article class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+        <h3 class="text-xl font-semibold">Web OS Digital Player</h3>
+        <p class="text-slate mt-3">Native WebOS app for LG displays with real‑time content updates.</p>
+        <p class="text-xs text-slate mt-4">WebOS • Angular • WebSocket • Node</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="bg-white border-t border-slate-200 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-slate font-semibold">Experience</p>
+        <h2 class="font-display text-3xl font-semibold mt-3">Professional Timeline</h2>
+      </div>
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+          <p class="text-xs text-slate">Aug 2022 – Present</p>
+          <h3 class="text-xl font-semibold mt-2">Application Developer</h3>
+          <p class="text-slate mt-2">MRRIDSYS TECHNOLOGIES PRIVATE LIMITED, Pondicherry</p>
+          <div class="mt-4 text-sm text-slate space-y-2">
+            <p>• Built Angular/React apps with lazy loading and code splitting (25% faster).</p>
+            <p>• JWT-secured REST APIs with Spring Boot/Node.js and MySQL/MongoDB.</p>
+            <p>• WebRTC/WebSocket systems for 1000+ concurrent users.</p>
+            <p>• Deployed MERN/MEAN apps on Nginx, Apache, Tomcat.</p>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-1">
+          <p class="text-xs text-slate">Key Contributions</p>
+          <h3 class="text-xl font-semibold mt-2">Cloud Signage & Streaming</h3>
+          <p class="text-slate mt-3">Cloud‑managed content delivery, split‑screen scheduling, and IoT display integration.</p>
+          <p class="text-slate mt-3">Introduced Go microservices to optimize streaming performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="reveal">
+      <p class="uppercase tracking-[0.3em] text-xs text-slate font-semibold">Skills</p>
+      <h2 class="font-display text-3xl font-semibold mt-3">Technical Stack</h2>
+    </div>
+      <div class="mt-8 grid md:grid-cols-2 gap-6 text-sm">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <p class="font-semibold">Front-End</p>
+          <p class="text-slate mt-2">HTML5, CSS3, JavaScript, TypeScript, Angular, React.js, Bootstrap, Material UI, Responsive Design</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <p class="font-semibold">Back-End</p>
+          <p class="text-slate mt-2">Java (Spring Boot), Node.js (Express/Fastify), Go (Golang), REST APIs (JWT), WebSocket, WebRTC</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <p class="font-semibold">Databases</p>
+          <p class="text-slate mt-2">MySQL, MariaDB, MongoDB</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <p class="font-semibold">Deployment & Tools</p>
+          <p class="text-slate mt-2">MERN/MEAN, Nginx, Apache, Tomcat, Git, GitHub</p>
+        </div>
+      </div>
+
+    <div class="mt-10 overflow-hidden">
+      <div class="marquee text-xs uppercase tracking-[0.35em] text-slate">
+        <span>Angular</span><span>Spring Boot</span><span>Node.js</span><span>Go</span><span>WebRTC</span><span>WebSocket</span><span>JWT</span><span>MongoDB</span><span>MySQL</span><span>Nginx</span>
+        <span aria-hidden="true">Angular</span><span aria-hidden="true">Spring Boot</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Go</span><span aria-hidden="true">WebRTC</span><span aria-hidden="true">WebSocket</span><span aria-hidden="true">JWT</span><span aria-hidden="true">MongoDB</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">Nginx</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="bg-white border-t border-slate-200 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="reveal">
+        <p class="uppercase tracking-[0.3em] text-xs text-slate font-semibold">Education</p>
+        <h2 class="font-display text-3xl font-semibold mt-3">Academic Background</h2>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal">
+          <p class="text-xs text-slate">2017 – 2020</p>
+          <h3 class="text-xl font-semibold mt-2">B.Sc., Mathematics</h3>
+          <p class="text-slate mt-2">Krishnavani Degree College, Vinukonda</p>
+          <p class="text-slate mt-2">Percentage: 71.00%</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-1">
+          <p class="text-xs text-slate">2015 – 2017</p>
+          <h3 class="text-xl font-semibold mt-2">Intermediate (MPC)</h3>
+          <p class="text-slate mt-2">Vikas Junior College, Narasaraopet</p>
+          <p class="text-slate mt-2">Percentage: 92.40%</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 lift reveal reveal-delay-2">
+          <p class="text-xs text-slate">2015</p>
+          <h3 class="text-xl font-semibold mt-2">SSC (Class X)</h3>
+          <p class="text-slate mt-2">SVSC Aided High School, Seetharamapuram</p>
+          <p class="text-slate mt-2">Percentage: 87.00%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="glass rounded-3xl p-8 ringed grid md:grid-cols-2 gap-10 reveal">
+      <div>
+        <h2 class="font-display text-3xl">Let’s build something great.</h2>
+        <p class="text-slate mt-4">Send your project details and I’ll get back within 24 hours.</p>
+        <div class="mt-6 space-y-2 text-sm text-slate">
+          <p>Email: prasadarao.fullstack@gmail.com</p>
+          <p>Phone: +91 8374575200</p>
+          <p>GitHub: github.com/prassu764</p>
+          <p>Location: Pondicherry, India</p>
+        </div>
+      </div>
+      <form class="bg-white/60 rounded-3xl p-6 space-y-4">
+        <input class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-ink placeholder:text-slate-400" placeholder="Name" />
+        <input class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-ink placeholder:text-slate-400" placeholder="Email" />
+        <textarea class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-ink placeholder:text-slate-400" rows="4" placeholder="Tell me about your project"></textarea>
+        <button class="w-full bg-ink text-white font-semibold py-3 rounded-xl">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-sm text-slate">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <p>© 2026 Prasadarao Gajula. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#projects" class="hover:text-iris">Projects</a>
+        <a href="#skills" class="hover:text-iris">Skills</a>
+        <a href="#contact" class="hover:text-iris">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length) {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -10% 0px' }
+      );
+      revealEls.forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
